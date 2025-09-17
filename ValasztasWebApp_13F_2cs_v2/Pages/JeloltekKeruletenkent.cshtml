@@ -1,0 +1,66 @@
+﻿@page
+@model ValasztasWebApp_13F_2cs_v2.Pages.JeloltekKeruletenkentModel
+
+@{
+    ViewData["Title"] = "JeloltekKeruletenkent";
+}
+
+<h1>JeloltekKeruletenkent</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<p>
+    <form method="get">
+        <select asp-for="@Model.KivalasztottKerulet">
+            <option value="0">--- Válassz egy kerületet ---</option>
+            @foreach(var k in Model.Keruletek)
+            {
+                <option value="@k">@k</option>
+            }
+        </select>
+        <input type="submit" value="Szűrés" />
+    </form>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Jelolt[0].Kerulet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Jelolt[0].Szavazat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Jelolt[0].Nev)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Jelolt[0].Part)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Jelolt) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Kerulet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Szavazat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nev)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Part)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
